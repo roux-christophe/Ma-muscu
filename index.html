@@ -1737,6 +1737,8 @@ body.kb-open #view-log.active #v2-inline-save{display:block;}
 .pl-row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--card-border);font-size:13.5px;}
 .pl-row small{color:var(--text-faint);}
 .pl-row b{white-space:nowrap;}
+.v2j-ok{margin-top:8px;font-size:13.5px;color:var(--ok);}
+.v2j-ok a{color:var(--text-dim);margin-left:6px;}
 
 </style>
 </head>
@@ -2676,7 +2678,7 @@ RECIPES.push(...[{"id": "sp-wrap-poulet-yaourt-citron", "nom": "Wrap poulet, cru
    (horodatage de build). Sert uniquement a detecter automatiquement quand
    une nouvelle version est en ligne (cf. checkForUpdate ci-dessous) —
    n'a aucun rapport avec les donnees utilisateur. */
-const APP_BUILD_VERSION = '20261204120000';
+const APP_BUILD_VERSION = '20261206090000';
 
 /* ===================== ICONES (SVG, presentation uniquement) =====================
    Remplace les emojis fonctionnels (❤️/🏋️/🗑️...) par des icones ligne
@@ -5825,7 +5827,7 @@ const app = {
         const p = PROGRAMS.find(pp=>pp.id===l.programmeId);
         const s = p.seances.find(ss=>ss.numero===l.seanceNumero);
         const isCardio = s.type==='cardio';
-        const label = l.programmeId===FREE_CARDIO_PROGRAM_ID ? (l.course ? 'Course à pied · niveau '+l.course.niveau : 'Cardio libre') : (l.programmeId===FREE_MUSCU_PROGRAM_ID ? 'Musculation libre' : (escapeHtml(p.nom)+' — Séance '+l.seanceNumero));
+        const label = l.programmeId===FREE_CARDIO_PROGRAM_ID ? (l.course ? 'Course à pied · niveau '+l.course.niveau : 'Cardio libre') : (l.programmeId===FREE_MUSCU_PROGRAM_ID ? (l.seanceNumero===2 ? 'Test de max' : 'Musculation libre') : (escapeHtml(p.nom)+' — Séance '+l.seanceNumero));
         const dur = computeDureeTotaleMin(l, s);
         const parts = [isCardio ? 'Cardio' : ((s.exercices?.length||0)+' exercices')];
         if(dur) parts.push(dur+' min');
@@ -6293,7 +6295,7 @@ const app = {
     const seanceDef = prog.seances.find(s=>s.numero===L.seanceNumero);
     const editingSeance = this._editingProgramSeance;
     document.getElementById('log-title').textContent = editingSeance ? 'Modifier la séance'
-      : L.programmeId===FREE_CARDIO_PROGRAM_ID ? (L.course ? 'Course à pied · niveau '+L.course.niveau : 'Cardio libre') : (L.programmeId===FREE_MUSCU_PROGRAM_ID ? 'Musculation libre' : ('Séance ' + L.seanceNumero));
+      : L.programmeId===FREE_CARDIO_PROGRAM_ID ? (L.course ? 'Course à pied · niveau '+L.course.niveau : 'Cardio libre') : (L.programmeId===FREE_MUSCU_PROGRAM_ID ? (L.seanceNumero===2 ? 'Test de max' : 'Musculation libre') : ('Séance ' + L.seanceNumero));
     const semaine = computeSemaine(L.programmeId);
     const saveBtn = document.getElementById('log-save-btn');
     if(saveBtn) saveBtn.textContent = editingSeance ? 'Mettre à jour la séance' : 'Enregistrer la séance';
@@ -6323,7 +6325,7 @@ const app = {
         ${L.isEdit?`<button class="icon-btn" title="Supprimer" onclick="app.deleteCurrentLog()">${SVG_TRASH}</button>`:''}
       </div>
       <div class="lh-prog" id="lh-prog" hidden><div class="lh-bar"><i id="lh-fill"></i></div><span class="lh-count" id="lh-count"></span></div>
-      ${L.isEdit?'<p class="small-note">Une séance existait déjà à cette date pour cette séance — tu es en train de la modifier.</p>':''}
+      ${(L.isEdit && !(L.testMax && !L.endedAt))?'<p class="small-note">Une séance existait déjà à cette date pour cette séance — tu es en train de la modifier.</p>':''}
     `;
 
     let html = '';
@@ -8040,7 +8042,7 @@ const app = {
       const p = PROGRAMS.find(pp=>pp.id===l.programmeId);
       const s = p.seances.find(ss=>ss.numero===l.seanceNumero);
       const isCardio = s.type==='cardio';
-      const titre = l.programmeId===FREE_CARDIO_PROGRAM_ID ? (l.course ? 'Course à pied · niveau '+l.course.niveau : 'Cardio libre') : (l.programmeId===FREE_MUSCU_PROGRAM_ID ? 'Musculation libre' : (escapeHtml(p.nom)+' — Séance '+l.seanceNumero+' · '+escapeHtml(s.nom)));
+      const titre = l.programmeId===FREE_CARDIO_PROGRAM_ID ? (l.course ? 'Course à pied · niveau '+l.course.niveau : 'Cardio libre') : (l.programmeId===FREE_MUSCU_PROGRAM_ID ? (l.seanceNumero===2 ? 'Test de max' : 'Musculation libre') : (escapeHtml(p.nom)+' — Séance '+l.seanceNumero+' · '+escapeHtml(s.nom)));
       const vol = computeTotalPoidsSouleve(l, s);
       const parts = [relativeDateLabel(l.date)];
       if(vol>0) parts.push(vol.toLocaleString('fr-FR')+' kg');
@@ -12691,7 +12693,7 @@ Object.assign(app, {
       if(!p || !s) return;
       const isCardio = s.type==='cardio';
       const libre = l.programmeId===FREE_CARDIO_PROGRAM_ID || l.programmeId===FREE_MUSCU_PROGRAM_ID;
-      const titre = l.programmeId===FREE_CARDIO_PROGRAM_ID ? (l.course ? 'Course à pied · niveau '+l.course.niveau : 'Cardio libre') : (l.programmeId===FREE_MUSCU_PROGRAM_ID ? 'Musculation libre' : escapeHtml(s.nom));
+      const titre = l.programmeId===FREE_CARDIO_PROGRAM_ID ? (l.course ? 'Course à pied · niveau '+l.course.niveau : 'Cardio libre') : (l.programmeId===FREE_MUSCU_PROGRAM_ID ? (l.seanceNumero===2 ? 'Test de max' : 'Musculation libre') : escapeHtml(s.nom));
       const vol = computeTotalPoidsSouleve(l, s);
       const duree = Number(l.dureeMin) || Number(l.cardio && l.cardio.duree) || 0;
       const parts = [];
@@ -13475,6 +13477,23 @@ function v2jPlan(lift, E){
   });
   return ech;
 }
+// Seance dediee : Musculation libre n°2, intitulee « Test de max » (une par jour).
+(function(){ const fp = PROGRAMS.find(p=>p.id===FREE_MUSCU_PROGRAM_ID); if(fp && !fp.seances.some(x=>x.numero===2)) fp.seances.push({numero:2, nom:'Test de max', type:'muscu', exercices:[]}); })();
+function v2jSeance(creer){
+  const today = todayISO();
+  let L = app.db.seances.find(s=>s.programmeId===FREE_MUSCU_PROGRAM_ID && s.seanceNumero===2 && s.date===today);
+  if(!L && creer){ L = {id:uid(), programmeId:FREE_MUSCU_PROGRAM_ID, seanceNumero:2, date:today, notes:'', isEdit:false, testMax:true, startedAt:null, intensite:8, dureeMin:null, circuitAbdosDureeMin:null, exercices:[]}; app.db.seances.push(L); }
+  return L;
+}
+function v2jAjouterSerie(lift, serie){
+  const L = v2jSeance(true);
+  if(!L.startedAt && !L.endedAt) L.startedAt = Date.now();
+  let ex = L.exercices.find(e=>e.exercice===lift);
+  if(!ex){ ex = {exercice:lift, series:[]}; L.exercices.push(ex); }
+  ex.series.push(serie);
+  if(app.currentLog && app.currentLog.id===L.id) app.currentLog = JSON.parse(JSON.stringify(L));
+  saveDBOrWarn(app.db);
+}
 const V2J_SECU = {
   'Squat':'Barres de sécurité réglées juste sous la profondeur du squat.',
   'Développé couché':'Pareur obligatoire. Sans pareur, arrête-toi après l’essai 2.',
@@ -13490,7 +13509,9 @@ Object.assign(app, {
       const info = est ? `Estimé ≈ ${v2n(v2jArrondi(est.kg))} kg <small>(${v2n(est.poids)} × ${est.reps}${est.rpeConnu?' à RPE '+v2n(est.rpe):''}, ${new Date(est.date+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'})})</small>` : '<small>Pas de série récente : saisis ton max actuel pour démarrer.</small>';
       return `<button type="button" class="v2j-lift" onclick="app.v2jChoisir('${l.slug}')"><span><b>${escapeHtml(l.nom)}</b><span class="v2j-sub">Max enregistré : ${cur?v2n(cur)+' kg':'—'}</span><span class="v2j-sub">${info}</span></span><i>›</i></button>`;
     }).join('');
-    v2Sheet('Tester mes maxs', `<p class="v2-p">Choisis le mouvement. L’appli te donne l’échauffement et les charges à tenter, puis s’adapte à ton ressenti après chaque essai.</p>
+    const Ls = v2jSeance(false), fait = Ls ? Ls.exercices.map(e=>e.exercice) : [];
+    const enCours = (Ls && !Ls.endedAt && fait.length) ? `<div class="v2-note good"><b>Séance Test de max en cours</b> : ${fait.map(escapeHtml).join(', ')}.<button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;width:100%;" onclick="app.v2jTerminer()">Terminer la séance</button></div>` : '';
+    v2Sheet('Tester mes maxs', `${enCours}<p class="v2-p">Choisis le mouvement. L’appli te donne l’échauffement et les charges à tenter, puis s’adapte à ton ressenti après chaque essai.</p>
       <div class="v2j-list">${rows}</div>
       <p class="small-note" style="margin-top:10px;">À faire reposé (fin de semaine allégée ou début de cycle). Un mouvement lourd par séance, ou développé couché puis soulevé de terre en dernier.</p>`);
   },
@@ -13521,24 +13542,33 @@ Object.assign(app, {
     } else {
       bas = max ? `<div class="v2j-fin"><div class="v2j-h">Ton nouveau max</div><div class="v2j-kg">${v2n(max)} kg</div>
         <div class="small-note">${cur?(max>cur?`+${v2n(max-cur)} kg par rapport à ton max enregistré (${v2n(cur)} kg).`:(max<cur?`En dessous de ton max enregistré (${v2n(cur)} kg) : fatigue ou déficit calorique, garde la valeur réussie aujourd’hui pour programmer juste.`:'Identique à ton max enregistré.')):''}</div>
-        <button type="button" class="btn btn-primary" style="margin-top:12px;" onclick="app.v2jEnregistrer()">Enregistrer ${v2n(max)} kg dans Mes maxs</button>
-        <button type="button" class="v2-act faint" onclick="app.v2jOuvrir()"><span>Tester un autre mouvement</span></button></div>`
-        : `<div class="v2j-fin"><div class="v2j-h">Aucun essai réussi</div><div class="small-note">Ce n’est pas le jour : garde ton max actuel et reteste après quelques jours de repos.</div><button type="button" class="v2-act faint" onclick="app.v2jOuvrir()"><span>Retour</span></button></div>`;
+        <div class="v2j-ok">${T.annule ? 'Max non enregistré : ton ancien max est conservé.' : `✓ Enregistré dans Mes maxs${T.ancien?' (avant : '+v2n(T.ancien)+' kg)':''}`}${T.annule?'':` <a href="#" onclick="event.preventDefault(); app.v2jAnnulerMax()">Annuler</a>`}</div>
+        <button type="button" class="btn btn-secondary" style="margin-top:12px;" onclick="app.v2jOuvrir()">Tester un autre mouvement</button>
+        <button type="button" class="btn btn-primary" style="margin-top:8px;" onclick="app.v2jTerminer()">Terminer la séance</button></div>`
+        : `<div class="v2j-fin"><div class="v2j-h">Aucun essai réussi</div><div class="small-note">Ce n’est pas le jour : garde ton max actuel et reteste après quelques jours de repos.</div><button type="button" class="btn btn-secondary" style="margin-top:12px;" onclick="app.v2jOuvrir()">Tester un autre mouvement</button><button type="button" class="btn btn-primary" style="margin-top:8px;" onclick="app.v2jTerminer()">Terminer la séance</button></div>`;
     }
     v2Sheet('Test de max · '+T.lift, `<div class="v2j-cible">Objectif : <b>${v2n(v2jArrondi(T.E))}–${v2n(v2jArrondi(T.E*1.025))} kg</b><small>Estimation d’après tes dernières séries (table RPE). Le max retenu est la répétition la plus lourde réussie proprement.</small></div>
       <div class="v2-note warn" style="margin-top:10px;">⚠ ${V2J_SECU[T.lift]||''}</div>
       <div class="v2j-sec">Échauffement</div>
-      <div class="v2j-ech">${ech.map(s=>`<label class="v2j-row"><input type="checkbox"><b>${v2n(s.kg)} kg × ${s.reps}</b><em>${s.note?s.note+' · ':''}repos ${s.repos}</em></label>`).join('')}</div>
+      <div class="v2j-ech">${ech.map((s,i)=>`<label class="v2j-row"><input type="checkbox" ${T.ech&&T.ech[i]?'checked disabled':''} onchange="app.v2jEch(${i}, this)"><b>${v2n(s.kg)} kg × ${s.reps}</b><em>${s.note?s.note+' · ':''}repos ${s.repos}</em></label>`).join('')}</div>
       <div class="small-note">Séries d’échauffement rapides et propres, jamais difficiles : elles préparent, elles ne fatiguent pas.</div>
       <div class="v2j-sec">Essais</div>${histo}${bas}`);
+  },
+  v2jEch(i, el){
+    const T = this._v2j; if(!T || !el.checked) return;
+    const s = v2jPlan(T.lift, T.E)[i]; if(!s) return;
+    T.ech = T.ech || {}; if(T.ech[i]) return;
+    T.ech[i] = true; el.disabled = true;
+    v2jAjouterSerie(T.lift, {poids:s.kg, reps:s.reps, echauffement:true});
   },
   v2jResultat(ok, facile){
     const T = this._v2j; if(!T) return;
     clearInterval(this._v2jTimer);
     const kg = T.prochain, n = T.essais.length+1;
     T.essais.push({kg, ok, facile:!!facile});
+    v2jAjouterSerie(T.lift, ok ? {poids:kg, reps:1, essaiMax:true} : {poids:kg, reps:0, essaiMax:true, rate:true});
     const pas = (T.lift==='Développé couché' || T.lift==='Développé militaire') ? [2.5, 5] : [2.5, 7.5];
-    if(!ok || (n>=3 && !facile) || n>=4){ T.fini = true; }
+    if(!ok || (n>=3 && !facile) || n>=4){ T.fini = true; this.v2jMaxAuto(); }
     else if(n===1){ T.prochain = v2jArrondi(T.E * (facile ? 0.98 : 0.955)); if(T.prochain<=kg) T.prochain = kg+2.5; }
     else {
       if(!facile){ T.prochain = kg + 2.5; }
@@ -13546,7 +13576,30 @@ Object.assign(app, {
     }
     this.v2jRendre();
   },
-  v2jStop(){ const T = this._v2j; if(T){ T.fini = true; clearInterval(this._v2jTimer); this.v2jRendre(); } },
+  v2jStop(){ const T = this._v2j; if(T){ T.fini = true; clearInterval(this._v2jTimer); this.v2jMaxAuto(); this.v2jRendre(); } },
+  v2jMaxAuto(){
+    const T = this._v2j; if(!T || T.enregistre) return;
+    const reussis = T.essais.filter(a=>a.ok); if(!reussis.length) return;
+    const max = Math.max(...reussis.map(a=>a.kg));
+    if(!this.db.settings.maxs) this.db.settings.maxs = {};
+    T.ancien = this.db.settings.maxs[T.lift] || null;
+    this.db.settings.maxs[T.lift] = max; T.enregistre = max;
+    const L = v2jSeance(true); L.notes = ((L.notes||'').replace(new RegExp(T.lift+' : [^.]*\\. ?'),'')+' '+T.lift+' : '+v2n(max)+' kg.').trim();
+    saveDBOrWarn(this.db);
+    if(this.renderMaxs) this.renderMaxs();
+  },
+  v2jAnnulerMax(){
+    const T = this._v2j; if(!T || !T.enregistre) return;
+    this.db.settings.maxs[T.lift] = T.ancien; T.enregistre = null; T.annule = true; saveDBOrWarn(this.db);
+    if(this.renderMaxs) this.renderMaxs(); this.v2jRendre();
+  },
+  v2jTerminer(){
+    clearInterval(this._v2jTimer);
+    const L = v2jSeance(false); this._v2j = null; v2SheetClose();
+    if(!L){ return; }
+    this.openLog(FREE_MUSCU_PROGRAM_ID, 2);
+    toast('Vérifie ta séance, ajoute les calories de ta montre, puis Enregistrer');
+  },
   v2jRepos(sec){
     clearInterval(this._v2jTimer);
     const fin = Date.now()+sec*1000;
@@ -13558,24 +13611,7 @@ Object.assign(app, {
     };
     tick(); this._v2jTimer = setInterval(tick, 1000);
   },
-  v2jEnregistrer(){
-    const T = this._v2j; if(!T) return;
-    const reussis = T.essais.filter(a=>a.ok); if(!reussis.length) return;
-    const max = Math.max(...reussis.map(a=>a.kg));
-    if(!this.db.settings.maxs) this.db.settings.maxs = {};
-    const avant = this.db.settings.maxs[T.lift];
-    this.db.settings.maxs[T.lift] = max;
-    // Trace dans l'historique (Musculation libre du jour)
-    const today = todayISO();
-    let L = this.db.seances.find(s=>s.programmeId===FREE_MUSCU_PROGRAM_ID && s.seanceNumero===1 && s.date===today);
-    const exo = {exercice:T.lift, series:T.essais.filter(a=>a.ok).map(a=>({poids:a.kg, reps:1}))};
-    if(L){ L.exercices = (L.exercices||[]).concat([exo]); L.notes = ((L.notes||'')+' Test de max '+T.lift+' : '+v2n(max)+' kg.').trim(); }
-    else { L = {id:uid(), programmeId:FREE_MUSCU_PROGRAM_ID, seanceNumero:1, date:today, notes:'Test de max '+T.lift+' : '+v2n(max)+' kg.', isEdit:false, startedAt:null, endedAt:Date.now(), intensite:8, dureeMin:null, exercices:[exo]}; this.db.seances.push(L); }
-    if(!saveDBOrWarn(this.db)){ this.db.settings.maxs[T.lift] = avant; return; }
-    if(this.renderMaxs) this.renderMaxs();
-    toast('Max enregistré : '+T.lift+' '+v2n(max)+' kg ✅');
-    this.v2jOuvrir();
-  },
+
 });
 // Points d'entree : Reglages > Mes maxs, et carte du plan en semaine allegee finale / plan termine.
 (function(){
