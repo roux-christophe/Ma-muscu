@@ -1737,6 +1737,21 @@ body.kb-open #view-log.active #v2-inline-save{display:block;}
 .pl-row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--card-border);font-size:13.5px;}
 .pl-row small{color:var(--text-faint);}
 .pl-row b{white-space:nowrap;}
+.v2l-go{margin-top:12px;padding:12px;border-radius:14px;background:color-mix(in srgb, var(--accent) 14%, var(--card));font-size:14px;line-height:1.4;}
+.v2l-go .btn{margin-top:10px;width:100%;}
+.v2l-mx{margin-top:6px;font-size:13.5px;}
+.v2l-sub{margin-top:4px;font-size:13px;color:var(--text-faint);}
+.v2l-log{margin-top:10px;}
+.v2j-seg button{display:flex;flex-direction:column;align-items:center;line-height:1.2;}
+.v2j-seg small{font-size:11px;font-weight:600;opacity:.75;}
+.v2j-row .v2j-echkg{display:flex;align-items:center;gap:6px;font-weight:700;min-width:120px;}
+.v2j-row input.v2j-in{width:72px;height:36px;border-radius:10px;border:1px solid var(--card-border);background:var(--card);color:var(--text);font:inherit;font-weight:700;text-align:center;accent-color:auto;}
+.v2j-row input.v2j-in:disabled{opacity:.7;}
+.v2j-kgedit{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 4px;}
+.v2j-kgin{width:120px;height:56px;font-size:32px;font-weight:800;text-align:center;border-radius:14px;border:1px solid var(--card-border);background:var(--card);color:var(--text);}
+.v2j-kgedit span{font-size:18px;font-weight:700;color:var(--text-dim);}
+.v2j-pm{width:48px;height:48px;border-radius:50%;border:1px solid var(--card-border);background:var(--card);color:var(--text);font-size:24px;font-weight:700;}
+.v2j-sec small{text-transform:none;letter-spacing:0;font-weight:600;}
 .v2j-ok{margin-top:8px;font-size:13.5px;color:var(--ok);}
 .v2j-ok a{color:var(--text-dim);margin-left:6px;}
 
@@ -2678,7 +2693,7 @@ RECIPES.push(...[{"id": "sp-wrap-poulet-yaourt-citron", "nom": "Wrap poulet, cru
    (horodatage de build). Sert uniquement a detecter automatiquement quand
    une nouvelle version est en ligne (cf. checkForUpdate ci-dessous) —
    n'a aucun rapport avec les donnees utilisateur. */
-const APP_BUILD_VERSION = '20261206090000';
+const APP_BUILD_VERSION = '20261207200000';
 
 /* ===================== ICONES (SVG, presentation uniquement) =====================
    Remplace les emojis fonctionnels (❤️/🏋️/🗑️...) par des icones ligne
@@ -10722,9 +10737,9 @@ const app = {
         if(prog && prog.semaines){
           const sw = semaineAtDate(l.programmeId, l.date);
           const wk = (sw && prog.semaines[sw-1]) || null;
-          if(wk) plan = ` · semaine ${sw}/${prog.semaines.length} du plan du coach (${prog.id==='powerlifting-mateo' ? 'charges en % du max' : wk.rpe}${wk.allegee?', semaine allégée':''})`;
+          if(wk) plan = ` · ${plCycles(l.programmeId).length>1?'cycle '+plCycleNum(l.programmeId,l.date)+', ':''}semaine ${sw}/${prog.semaines.length} du plan du coach (${prog.id==='powerlifting-mateo' ? 'charges en % du max' : wk.rpe}${wk.allegee?', semaine allégée':''})`;
         }
-        const head = `${l.date} · ${l.course ? 'Course à pied · niveau '+l.course.niveau : (prog?prog.nom:l.programmeId)+' séance '+l.seanceNumero}${plan}`
+        const head = `${l.date} · ${l.course ? 'Course à pied · niveau '+l.course.niveau : (l.programmeId===FREE_MUSCU_PROGRAM_ID && l.seanceNumero===2 ? 'Test de max' : (prog?prog.nom:l.programmeId)+' séance '+l.seanceNumero)}${plan}`
           + (l.dureeMin?` · ${l.dureeMin} min`:'') + (l.caloriesMontre?` · ${l.caloriesMontre} kcal actives (montre)`:'');
         const lines = [];
         (l.exercices||[]).forEach(e=>{
@@ -10799,7 +10814,7 @@ const app = {
       'RÈGLES',
       '- Appuie-toi uniquement sur les séries réellement réalisées ci-dessous.',
       '- Charges : pas d’augmentation de plus de 5 % par rapport à ma dernière séance sur l’exercice (environ +2,5 kg au maximum sur un exercice de base), sauf changement de machine que je te signale. En cas de doute, garde la charge actuelle. Si une machine est au maximum, propose plutôt plus de répétitions ou un tempo plus lent.',
-      '- Quand une séance indique une semaine de plan du coach avec un RPE cible, ce plan est imposé : ne le contredis pas, ne propose que des ajustements prudents et dis explicitement quand tu t’y conformes.',
+      '- Quand une séance indique une semaine de plan du coach (RPE cible ou charges en % du max), ce plan est imposé : ne le contredis pas, ne propose que des ajustements prudents et dis explicitement quand tu t’y conformes.',
       '- Si les jours marqués « probablement incomplète » font douter du journal alimentaire, dis-le avant de tirer des conclusions sur les calories.',
       '- Utilise EXACTEMENT les noms d’exercices écrits dans mes données.',
       '- Nutrition : repères généraux, pas de prescription médicale' + (plancher?'. Ne propose jamais moins de '+plancher+' kcal par jour':'') + '.',
@@ -13466,13 +13481,15 @@ function v2jEstimation(lift){
   });
   return best;
 }
-function v2jArrondi(kg){ return Math.max(20, roundToPlate(kg)); }
+// Palier de la barre (Reglages de l'exercice, partage avec les seances) : sans disques de 1,25 kg, 5 kg.
+function v2jPas(lift){ return lift ? v2Reglage(lift).palier : 2.5; }
+function v2jArrondi(kg, lift){ const p = v2jPas(lift); return Math.max(20, Math.round(kg/p)*p); }
 function v2jPlan(lift, E){
   const barre = lift!=='Soulevé de terre';
   const ech = [];
   if(barre) ech.push({kg:20, reps:10, repos:'1 min', note:'barre à vide'});
   [[0.40,5,'1 min'],[0.55,3,'1–2 min'],[0.70,2,'2 min'],[0.80,1,'2–3 min'],[0.87,1,'3 min']].forEach(([p,r,rep])=>{
-    const kg = v2jArrondi(E*p);
+    const kg = v2jArrondi(E*p, lift);
     if(!ech.length || kg>ech[ech.length-1].kg) ech.push({kg, reps:r, repos:rep});
   });
   return ech;
@@ -13506,7 +13523,7 @@ Object.assign(app, {
     const maxs = this.db.settings.maxs || {};
     const rows = MAX_LIFTS.map(l=>{
       const est = v2jEstimation(l.nom), cur = maxs[l.nom];
-      const info = est ? `Estimé ≈ ${v2n(v2jArrondi(est.kg))} kg <small>(${v2n(est.poids)} × ${est.reps}${est.rpeConnu?' à RPE '+v2n(est.rpe):''}, ${new Date(est.date+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'})})</small>` : '<small>Pas de série récente : saisis ton max actuel pour démarrer.</small>';
+      const info = est ? `Estimé ≈ ${v2n(v2jArrondi(est.kg, l.nom))} kg <small>(${v2n(est.poids)} × ${est.reps}${est.rpeConnu?' à RPE '+v2n(est.rpe):''}, ${new Date(est.date+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'})})</small>` : '<small>Pas de série récente : saisis ton max actuel pour démarrer.</small>';
       return `<button type="button" class="v2j-lift" onclick="app.v2jChoisir('${l.slug}')"><span><b>${escapeHtml(l.nom)}</b><span class="v2j-sub">Max enregistré : ${cur?v2n(cur)+' kg':'—'}</span><span class="v2j-sub">${info}</span></span><i>›</i></button>`;
     }).join('');
     const Ls = v2jSeance(false), fait = Ls ? Ls.exercices.map(e=>e.exercice) : [];
@@ -13520,37 +13537,55 @@ Object.assign(app, {
     const est = v2jEstimation(l.nom), cur = (this.db.settings.maxs||{})[l.nom];
     const E = est ? est.kg : (cur || null);
     if(!E){ toast('Saisis d’abord ton max actuel dans Mes maxs'); return; }
-    this._v2j = {lift:l.nom, E, essais:[], prochain: v2jArrondi(E*0.92), fini:false};
+    this._v2j = {lift:l.nom, E, essais:[], prochain: v2jArrondi(E*0.92, l.nom), fini:false, echKg:{}, conseil:''};
     this.v2jRendre();
   },
+  // Palier choisi dans le test : enregistre pour l'exercice (seances et % du plan compris).
+  v2jSetPas(p){
+    const T = this._v2j; if(!T) return;
+    const s = this.db.settings; s.exoReglages = s.exoReglages || {};
+    s.exoReglages[T.lift] = Object.assign({}, s.exoReglages[T.lift], {palier:p});
+    saveDBOrWarn(this.db);
+    T.prochain = Math.max(20, Math.round(T.prochain/p)*p);
+    this.v2jRendre();
+  },
+  v2jKg(v){ const T = this._v2j; const n = Number(String(v).replace(',', '.')); if(T && n>0) T.prochain = n; },
+  v2jPlus(sens){ const T = this._v2j; if(!T) return; T.prochain = Math.max(20, T.prochain + sens*v2jPas(T.lift)); this.v2jRendre(); },
+  v2jEchKg(i, v){ const T = this._v2j; const n = Number(String(v).replace(',', '.')); if(T && n>0) T.echKg[i] = n; },
   v2jRendre(){
     const T = this._v2j; if(!T) return;
-    const ech = v2jPlan(T.lift, T.E), cur = (this.db.settings.maxs||{})[T.lift];
+    const ech = v2jPlan(T.lift, T.E), cur = (this.db.settings.maxs||{})[T.lift], pas = v2jPas(T.lift);
     const reussis = T.essais.filter(a=>a.ok);
     const max = reussis.length ? Math.max(...reussis.map(a=>a.kg)) : null;
     const histo = T.essais.map((a,i)=>`<div class="v2j-row ${a.ok?'ok':'ko'}"><span>Essai ${i+1}</span><b>${v2n(a.kg)} kg × 1</b><em>${a.ok?(a.facile?'Réussi, facile':'Réussi, dur'):'Raté'}</em></div>`).join('');
     let bas;
     if(!T.fini){
       const n = T.essais.length+1;
-      bas = `<div class="v2j-essai"><div class="v2j-h">Essai ${n}${n===3?' · dernier conseillé':(n>3?' · bonus':'')}</div><div class="v2j-kg">${v2n(T.prochain)} kg</div>
-        <div class="small-note">${n===1?'Charge sûre, environ 92 % de ton estimation : elle doit passer proprement.':(n===2?'Proche de ton max estimé.':'Au-delà de ton max estimé : uniquement si l’essai précédent était facile.')} Repos 3 à 5 min avant.</div>
+      const note = T.conseil || 'Charge sûre, environ 92 % de ton estimation : elle doit passer proprement.';
+      bas = `<div class="v2j-essai"><div class="v2j-h">Essai ${n} · charge proposée</div>
+        <div class="v2j-kgedit"><button type="button" class="v2j-pm" aria-label="Moins ${v2n(pas)} kg" onclick="app.v2jPlus(-1)">−</button><input type="number" inputmode="decimal" class="v2j-kgin" aria-label="Charge de l’essai ${n} en kg" value="${T.prochain}" onchange="app.v2jKg(this.value)"><span>kg</span><button type="button" class="v2j-pm" aria-label="Plus ${v2n(pas)} kg" onclick="app.v2jPlus(1)">+</button></div>
+        <div class="small-note">${note} Modifie la charge si besoin. Repos 3 à 5 min avant.</div>
         <button type="button" class="btn btn-secondary v2j-repos" onclick="app.v2jRepos(240)">⏱ Lancer 4 min de repos</button><div id="v2j-chrono" class="v2j-chrono"></div>
         <div class="v2j-btns"><button type="button" class="btn btn-primary" onclick="app.v2jResultat(true,true)">Réussi, facile<small>vitesse correcte, RPE 8–9</small></button>
         <button type="button" class="btn btn-secondary" onclick="app.v2jResultat(true,false)">Réussi, dur<small>lent ou à la limite, RPE 9,5–10</small></button>
         <button type="button" class="btn btn-secondary v2j-rate" onclick="app.v2jResultat(false)">Raté ou technique cassée</button></div>
-        ${reussis.length?`<button type="button" class="v2-act faint" onclick="app.v2jStop()"><span>J’arrête là</span></button>`:''}</div>`;
+        ${T.essais.length?`<button type="button" class="btn ${T.stopConseille?'btn-primary':'btn-secondary'}" style="margin-top:10px;width:100%;" onclick="app.v2jStop()">Terminer ce mouvement${max?' · max '+v2n(max)+' kg':''}</button>`:''}</div>`;
     } else {
       bas = max ? `<div class="v2j-fin"><div class="v2j-h">Ton nouveau max</div><div class="v2j-kg">${v2n(max)} kg</div>
-        <div class="small-note">${cur?(max>cur?`+${v2n(max-cur)} kg par rapport à ton max enregistré (${v2n(cur)} kg).`:(max<cur?`En dessous de ton max enregistré (${v2n(cur)} kg) : fatigue ou déficit calorique, garde la valeur réussie aujourd’hui pour programmer juste.`:'Identique à ton max enregistré.')):''}</div>
+        <div class="small-note">${cur!=null && T.ancien!=null?(max>T.ancien?`+${v2n(max-T.ancien)} kg par rapport à ton ancien max (${v2n(T.ancien)} kg).`:(max<T.ancien?`En dessous de ton ancien max (${v2n(T.ancien)} kg) : fatigue ou déficit calorique, garde la valeur réussie aujourd’hui pour programmer juste.`:'Identique à ton ancien max.')):''}</div>
         <div class="v2j-ok">${T.annule ? 'Max non enregistré : ton ancien max est conservé.' : `✓ Enregistré dans Mes maxs${T.ancien?' (avant : '+v2n(T.ancien)+' kg)':''}`}${T.annule?'':` <a href="#" onclick="event.preventDefault(); app.v2jAnnulerMax()">Annuler</a>`}</div>
-        <button type="button" class="btn btn-secondary" style="margin-top:12px;" onclick="app.v2jOuvrir()">Tester un autre mouvement</button>
+        <button type="button" class="btn btn-secondary" style="margin-top:12px;" onclick="app.v2jReprendre()">Reprendre les essais</button>
+        <button type="button" class="btn btn-secondary" style="margin-top:8px;" onclick="app.v2jOuvrir()">Tester un autre mouvement</button>
         <button type="button" class="btn btn-primary" style="margin-top:8px;" onclick="app.v2jTerminer()">Terminer la séance</button></div>`
-        : `<div class="v2j-fin"><div class="v2j-h">Aucun essai réussi</div><div class="small-note">Ce n’est pas le jour : garde ton max actuel et reteste après quelques jours de repos.</div><button type="button" class="btn btn-secondary" style="margin-top:12px;" onclick="app.v2jOuvrir()">Tester un autre mouvement</button><button type="button" class="btn btn-primary" style="margin-top:8px;" onclick="app.v2jTerminer()">Terminer la séance</button></div>`;
+        : `<div class="v2j-fin"><div class="v2j-h">Aucun essai réussi</div><div class="small-note">Ce n’est pas le jour : garde ton max actuel et reteste après quelques jours de repos.</div><button type="button" class="btn btn-secondary" style="margin-top:12px;" onclick="app.v2jReprendre()">Reprendre les essais</button><button type="button" class="btn btn-secondary" style="margin-top:8px;" onclick="app.v2jOuvrir()">Tester un autre mouvement</button><button type="button" class="btn btn-primary" style="margin-top:8px;" onclick="app.v2jTerminer()">Terminer la séance</button></div>`;
     }
-    v2Sheet('Test de max · '+T.lift, `<div class="v2j-cible">Objectif : <b>${v2n(v2jArrondi(T.E))}–${v2n(v2jArrondi(T.E*1.025))} kg</b><small>Estimation d’après tes dernières séries (table RPE). Le max retenu est la répétition la plus lourde réussie proprement.</small></div>
+    const seg = [2.5, 5].map(p=>`<button type="button" class="${p===pas?'active':''}" onclick="app.v2jSetPas(${p})">${p===2.5?'2,5 kg':'5 kg'}<small>${p===2.5?'disques de 1,25':'pas de 1,25'}</small></button>`).join('');
+    v2Sheet('Test de max · '+T.lift, `<div class="v2j-cible">Objectif : <b>${v2n(v2jArrondi(T.E, T.lift))}–${v2n(v2jArrondi(T.E*1.025, T.lift))} kg</b><small>Estimation d’après tes dernières séries${cur?' · max enregistré : '+v2n(T.ancien!=null?T.ancien:cur)+' kg':''}. Le max retenu est la répétition la plus lourde réussie proprement.</small></div>
+      <div class="v2j-sec">Plus petit écart de charge sur la barre</div><div class="v2-seg v2j-seg">${seg}</div>
       <div class="v2-note warn" style="margin-top:10px;">⚠ ${V2J_SECU[T.lift]||''}</div>
-      <div class="v2j-sec">Échauffement</div>
-      <div class="v2j-ech">${ech.map((s,i)=>`<label class="v2j-row"><input type="checkbox" ${T.ech&&T.ech[i]?'checked disabled':''} onchange="app.v2jEch(${i}, this)"><b>${v2n(s.kg)} kg × ${s.reps}</b><em>${s.note?s.note+' · ':''}repos ${s.repos}</em></label>`).join('')}</div>
+      <div class="v2j-sec">Échauffement <small>· charges modifiables</small></div>
+      <div class="v2j-ech">${ech.map((s,i)=>{ const kg = T.echKg[i]!=null ? T.echKg[i] : s.kg, fait = T.ech && T.ech[i];
+        return `<label class="v2j-row"><input type="checkbox" ${fait?'checked disabled':''} aria-label="Échauffement ${i+1} fait" onchange="app.v2jEch(${i}, this)"><span class="v2j-echkg"><input type="number" inputmode="decimal" class="v2j-in" value="${kg}" ${fait?'disabled':''} aria-label="Charge de l’échauffement ${i+1} en kg" onchange="app.v2jEchKg(${i}, this.value)"> kg × ${s.reps}</span><em>${s.note?s.note+' · ':''}repos ${s.repos}</em></label>`; }).join('')}</div>
       <div class="small-note">Séries d’échauffement rapides et propres, jamais difficiles : elles préparent, elles ne fatiguent pas.</div>
       <div class="v2j-sec">Essais</div>${histo}${bas}`);
   },
@@ -13559,30 +13594,47 @@ Object.assign(app, {
     const s = v2jPlan(T.lift, T.E)[i]; if(!s) return;
     T.ech = T.ech || {}; if(T.ech[i]) return;
     T.ech[i] = true; el.disabled = true;
-    v2jAjouterSerie(T.lift, {poids:s.kg, reps:s.reps, echauffement:true});
+    const kg = T.echKg[i]!=null ? T.echKg[i] : s.kg;
+    const inp = el.closest('.v2j-row') && el.closest('.v2j-row').querySelector('.v2j-in'); if(inp) inp.disabled = true;
+    v2jAjouterSerie(T.lift, {poids:kg, reps:s.reps, echauffement:true});
   },
+  // Plus d'arret automatique : l'appli conseille, c'est l'utilisateur qui termine le mouvement.
   v2jResultat(ok, facile){
     const T = this._v2j; if(!T) return;
     clearInterval(this._v2jTimer);
-    const kg = T.prochain, n = T.essais.length+1;
+    const kg = T.prochain, n = T.essais.length+1, p = v2jPas(T.lift);
     T.essais.push({kg, ok, facile:!!facile});
     v2jAjouterSerie(T.lift, ok ? {poids:kg, reps:1, essaiMax:true} : {poids:kg, reps:0, essaiMax:true, rate:true});
-    const pas = (T.lift==='Développé couché' || T.lift==='Développé militaire') ? [2.5, 5] : [2.5, 7.5];
-    if(!ok || (n>=3 && !facile) || n>=4){ T.fini = true; this.v2jMaxAuto(); }
-    else if(n===1){ T.prochain = v2jArrondi(T.E * (facile ? 0.98 : 0.955)); if(T.prochain<=kg) T.prochain = kg+2.5; }
-    else {
-      if(!facile){ T.prochain = kg + 2.5; }
-      else T.prochain = kg + Math.min(pas[1], Math.max(pas[0], roundToPlate(kg*0.03)));
+    const haut = (T.lift==='Développé couché' || T.lift==='Développé militaire');
+    const arr = x => Math.round(x/p)*p;
+    T.stopConseille = false;
+    if(ok){
+      if(n===1 && facile){ T.prochain = Math.max(kg+p, v2jArrondi(T.E*0.98, T.lift)); T.conseil = 'Réussi facilement : charge proche de ton max estimé.'; }
+      else if(facile){ const cap = haut ? Math.max(p,5) : Math.max(2*p,7.5); const step = Math.min(arr(cap), Math.max(p, arr(kg*0.03))); T.prochain = kg+step; T.conseil = `Réussi facilement : +${v2n(step)} kg.`; }
+      else { T.prochain = kg+p; T.conseil = `Réussi mais dur : tu es proche de ta limite. Tente +${v2n(p)} kg seulement, ou termine le mouvement.`; T.stopConseille = n>=3; }
+    } else {
+      const echecs = T.essais.filter(a=>!a.ok && a.kg===kg).length;
+      T.prochain = kg;
+      if(echecs>=2){ T.conseil = 'Deux échecs à cette charge : c’est ton max du jour. Termine le mouvement.'; T.stopConseille = true; }
+      else { T.conseil = 'Raté : après 5 min de repos, tu peux retenter la même charge une fois (ou baisser), ou terminer le mouvement.'; }
     }
+    if(T.essais.length>=5) T.conseil += ' Au-delà de 5 essais, la fatigue fausse le résultat.';
     this.v2jRendre();
   },
   v2jStop(){ const T = this._v2j; if(T){ T.fini = true; clearInterval(this._v2jTimer); this.v2jMaxAuto(); this.v2jRendre(); } },
+  // Max enregistre trop tot : on revient aux essais, le max sera mis a jour a la fin.
+  v2jReprendre(){
+    const T = this._v2j; if(!T) return;
+    if(T.enregistre){ this.db.settings.maxs[T.lift] = T.ancien; saveDBOrWarn(this.db); if(this.renderMaxs) this.renderMaxs(); }
+    T.fini = false; T.enregistre = null; T.annule = false;
+    this.v2jRendre();
+  },
   v2jMaxAuto(){
     const T = this._v2j; if(!T || T.enregistre) return;
     const reussis = T.essais.filter(a=>a.ok); if(!reussis.length) return;
     const max = Math.max(...reussis.map(a=>a.kg));
     if(!this.db.settings.maxs) this.db.settings.maxs = {};
-    T.ancien = this.db.settings.maxs[T.lift] || null;
+    if(T.ancien===undefined) T.ancien = this.db.settings.maxs[T.lift] || null;
     this.db.settings.maxs[T.lift] = max; T.enregistre = max;
     const L = v2jSeance(true); L.notes = ((L.notes||'').replace(new RegExp(T.lift+' : [^.]*\\. ?'),'')+' '+T.lift+' : '+v2n(max)+' kg.').trim();
     saveDBOrWarn(this.db);
@@ -13646,13 +13698,16 @@ const PL_PCT = {
       'Squat avec pause': {max:'Squat', pct:[63,64,65,61,64,65,67,60]}},
 };
 const PL_CONSIGNES = ['Départ : charges du tableau, technique propre.', 'Légère hausse des charges.', 'Hausse : séries propres, sans échec.', 'Semaine allégée : moins de séries, charges plus basses.', 'Reprise après l’allègement.', 'Hausse des charges.', 'Semaine la plus lourde : aucune série à l’échec.', 'Semaine allégée, puis test de tes maxs.'];
+// Palier de l'exercice, sinon celui du mouvement de reference (squat avec pause = disques du squat).
+function plPas(nom, ref){ const r = app.db.settings.exoReglages || {}; return (r[nom] && r[nom].palier>0) ? r[nom].palier : v2Reglage(ref).palier; }
 function plReps(sr){ const m = String(sr||'').match(/x\s*(\d+)/i); return m ? Number(m[1]) : null; }
 function plCible(prog, L, nom){
   if(!prog || prog.id!=='powerlifting-mateo') return null;
   const t = PL_PCT[L.seanceNumero] && PL_PCT[L.seanceNumero][nom]; if(!t) return null;
   const w = semaineAtDate(prog.id, L.date); if(!w || w<1 || w>8) return null;
   const maxKg = latestMaxKg(t.max), pct = t.pct[w-1];
-  return {w, pct, max:t.max, maxKg, kg: maxKg!=null ? roundToPlate(maxKg*pct/100) : null};
+  const pp = plPas(nom, t.max);
+  return {w, pct, max:t.max, maxKg, kg: maxKg!=null ? Math.round(maxKg*pct/100/pp)*pp : null};
 }
 const _v2K = { renderLog: app.renderLog, renderProgramWeek: app.renderProgramWeek };
 Object.assign(app, {
@@ -13704,9 +13759,97 @@ Object.assign(app, {
     [1,2,3].forEach(n=>{ Object.entries(PL_PCT[n]).forEach(([nom,t])=>{
       const def = prog.seances.find(s=>s.numero===n).exercices.find(e=>e.exercice===nom);
       const sr = def ? def.series_reps : '', mk = latestMaxKg(t.max), pct = t.pct[w-1];
-      lignes.push(`<div class="pl-row"><span>S${n} · ${escapeHtml(nom)} <small>${escapeHtml(sr)}</small></span><b>${pct} %${mk!=null?' → '+v2n(roundToPlate(mk*pct/100))+' kg':''}</b></div>`);
+      lignes.push(`<div class="pl-row"><span>S${n} · ${escapeHtml(nom)} <small>${escapeHtml(sr)}</small></span><b>${pct} %${mk!=null?' → '+v2n(Math.round(mk*pct/100/plPas(nom, t.max))*plPas(nom, t.max))+' kg':''}</b></div>`);
     }); });
     if(!card.querySelector('.pl-tab')) cons && cons.insertAdjacentHTML('afterend', `<div class="pl-tab">${lignes.join('')}</div>`);
+  },
+});
+
+/* ===================== V2l — CYCLES SUCCESSIFS DU PLAN (dec. 2026) =====================
+   Signale par Christophe le 7/12 : en relancant Powerlifting apres le test de
+   max, l'appli comptait « Semaine 9 / 8 » (date de debut toujours au 12/10) :
+   plus de RPE, pas de %, et des cibles qui prolongeaient l'ancien cycle.
+   Chaque relance ajoute une date de debut (settings.programmesCycles) : la
+   semaine d'une seance se compte depuis le debut de SON cycle, l'historique
+   du cycle 1 garde donc ses semaines 1 a 8. */
+const _v2L = { programDateDebut, semaineAtDate };
+function plCycles(id){ const c = ((app.db && app.db.settings.programmesCycles)||{})[id]; return Array.isArray(c) ? [...new Set(c.filter(Boolean))].sort() : []; }
+function plCycleDebutA(id, iso){ let d = null; plCycles(id).forEach(x=>{ if(x<=iso) d = x; }); return d; }
+function plCycleNum(id, iso){ const c = plCycles(id); if(!c.length) return 1; const d = plCycleDebutA(id, iso); return d ? c.indexOf(d)+1 : null; }
+programDateDebut = function(id){
+  const c = plCycles(id); if(!c.length) return _v2L.programDateDebut(id);
+  return plCycleDebutA(id, todayISO()) || c[0];
+};
+semaineAtDate = function(id, iso){
+  const c = plCycles(id); if(!c.length) return _v2L.semaineAtDate(id, iso);
+  const d = iso && plCycleDebutA(id, iso); if(!d) return null;
+  return Math.floor(Math.round((new Date(iso+'T00:00:00') - new Date(d+'T00:00:00'))/86400000)/7)+1;
+};
+const V2L_MAXS = {'powerlifting-mateo': ['Squat','Développé couché','Soulevé de terre']};
+function v2lMaxsTxt(id){
+  const l = V2L_MAXS[id]; if(!l) return '';
+  return l.map(n=>{ const v = latestMaxKg(n); return `${n==='Développé couché'?'Développé couché':n} ${v!=null?v2n(v)+' kg':'—'}`; }).join(' · ');
+}
+function v2lTestRecent(){ const lim = addDaysISO(todayISO(), -21); return (app.db.seances||[]).some(l=>l.testMax && l.date>=lim); }
+const _v2Lm = { renderProgramWeek: app.renderProgramWeek, renderLog: app.renderLog, setProgramDateDebut: app.setProgramDateDebut };
+Object.assign(app, {
+  plNouveauCycle(id){
+    const s = this.db.settings, debut = mondayOfISO(todayISO());
+    let c = plCycles(id);
+    if(!c.length){ const ancien = _v2L.programDateDebut(id); if(ancien) c = [ancien]; }
+    c = c.filter(x=>x<debut); c.push(debut);
+    s.programmesCycles = Object.assign({}, s.programmesCycles||{}, {[id]: c});
+    s.programmesDateDebut = Object.assign({}, s.programmesDateDebut||{}, {[id]: debut});
+    if(!saveDBOrWarn(this.db)) return;
+    toast(`Cycle ${c.length} lancé : semaine 1`);
+    const v = document.querySelector('.view.active');
+    if(v && v.id==='view-log' && this.currentLog) this.renderLog();
+    else this.renderProgramWeek(id);
+  },
+  setProgramDateDebut(id, v){
+    const c = plCycles(id);
+    if(c.length){
+      const s = this.db.settings, cur = programDateDebut(id);
+      let n = v ? c.map(x=>x===cur ? v : x) : [];
+      s.programmesCycles = Object.assign({}, s.programmesCycles||{}, {[id]: [...new Set(n)].sort()});
+      if(!n.length) delete s.programmesCycles[id];
+    }
+    return _v2Lm.setProgramDateDebut.call(this, id, v);
+  },
+  renderProgramWeek(id){
+    _v2Lm.renderProgramWeek.call(this, id);
+    const prog = PROGRAMS.find(p=>p.id===id); if(!prog || !prog.semaines) return;
+    const card = document.querySelector('.wk-card'); if(!card) return;
+    const n = prog.semaines.length, sem = computeSemaine(id), c = plCycles(id), k = Math.max(1, plCycleNum(id, todayISO())||1);
+    const title = card.querySelector('.wk-title'), lab = card.querySelector('.wk-date span');
+    if(lab) lab.textContent = c.length>1 ? `Début du cycle ${k}` : 'Date de début';
+    if(sem!=null && sem<=n && c.length>1 && title) title.textContent = `Cycle ${k} · Semaine ${sem} / ${n}`;
+    if(sem==null || sem<=n) return;
+    if(title) title.textContent = `Cycle ${k} terminé (${n} semaines)`;
+    const cons = card.querySelector('.wk-consigne');
+    if(cons) cons.textContent = `Semaine ${sem} depuis le début du cycle : relance un cycle pour retrouver les semaines 1 à ${n} et les charges du plan.`;
+    const old = card.querySelector('.v2j-wk');
+    if(old && v2lTestRecent()) old.remove();
+    const mx = v2lMaxsTxt(id);
+    const html = `<div class="v2l-go">${mx?`<div class="v2l-mx">${v2lTestRecent()?'✓ Maxs testés récemment':'Maxs utilisés'} : <b>${escapeHtml(mx)}</b></div><div class="v2l-sub">Les charges du nouveau cycle seront calculées en % de ces maxs.</div>`:''}
+      <button type="button" class="btn btn-primary" onclick="app.plNouveauCycle('${id}')">▶ Lancer le cycle ${k+1} : semaine 1 dès le ${escapeHtml(fmtDateHuman(mondayOfISO(todayISO())))}</button></div>`;
+    (cons || title).insertAdjacentHTML('afterend', html);
+  },
+  renderLog(){
+    _v2Lm.renderLog.call(this);
+    const L = this.currentLog; if(!L || this._editingProgramSeance) return;
+    const prog = PROGRAMS.find(p=>p.id===L.programmeId); if(!prog || !prog.semaines) return;
+    const n = prog.semaines.length, w = semaineAtDate(prog.id, L.date), c = plCycles(prog.id);
+    const chip = document.querySelector('#view-log .week-chip');
+    const k = plCycleNum(prog.id, L.date) || 1;
+    if(chip && w!=null && w<=n && c.length>1) chip.textContent = `Cycle ${k} · Semaine ${w} / ${n}`;
+    if(w==null || w<=n) return;
+    if(chip) chip.textContent = `Cycle ${k} terminé`;
+    if(L.date!==todayISO()) return;
+    const meta = document.getElementById('log-meta'); if(!meta || meta.querySelector('.v2l-go')) return;
+    const mx = v2lMaxsTxt(prog.id);
+    meta.insertAdjacentHTML('beforeend', `<div class="v2l-go v2l-log"><b>Ton cycle de ${n} semaines est terminé.</b> Sans relance, l’appli continue l’ancien cycle (« semaine ${w} ») : pas de % et des cibles qui prolongent tes dernières charges.${mx?`<div class="v2l-mx">Nouveau cycle calculé sur : <b>${escapeHtml(mx)}</b></div>`:''}
+      <button type="button" class="btn btn-primary" onclick="app.plNouveauCycle('${prog.id}')">▶ Lancer le cycle ${k+1} (semaine 1)</button></div>`);
   },
 });
 
