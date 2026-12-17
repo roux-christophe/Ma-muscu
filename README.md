@@ -15,8 +15,12 @@ Application web (PWA) de suivi musculation et nutrition. Données 100 % locales 
 | `v3a-donnees.js` | Protection des données, sauvegarde, hors-ligne |
 | `v3b-sport.js` | Ressenti, sangles, disques, max estimé, poigne |
 | `v3c-nutrition.js` | Garde-fou du déficit, protéines par repas, scanner, montre, export IA |
+| `v3d-minuterie.js` | Minuterie de repos (plein écran, décompte, sons, dépassement) |
+| `v3e-presentation.js` | Présentation de première ouverture et réglage express |
 | `boot.js` | Démarrage |
 | `html5-qrcode.min.js` | Lecteur de code-barres (Apache-2.0), chargé à la demande |
+| `barlow-condensed-800.woff2` | Police des grands chiffres (SIL Open Font License, voir `barlow-condensed-LICENSE.txt`) |
+| `ob-*.png`, `ob-*.jpg` | Images de la présentation |
 | `*.jpg` | Images des exercices |
 
 Chaque fichier `.js` se termine par son empreinte : l'appli signale dans Réglages > Mes données

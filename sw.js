@@ -1,4 +1,4 @@
-/* IronNutra — service worker (mode hors-ligne). Version 20261217120000
+/* IronNutra — service worker (mode hors-ligne). Version 20261217213000
    - Fichiers de l'appli : pre-enregistres a l'installation ; leur adresse contient
      ?v=<empreinte>, donc une adresse = un contenu : on les sert depuis le telephone.
    - Page d'accueil : servie depuis le telephone (ouverture instantanee, meme sans
@@ -6,13 +6,13 @@
      recharge avec ?v=...) passe par le reseau.
    - Images des exercices : gardees apres le premier affichage.
    - Tout le reste (Open Food Facts, verification de version en no-store) : reseau. */
-const VERSION = '20261217120000';
+const VERSION = '20261217213000';
 const CACHE = 'ironnutra-' + VERSION;
 const IMAGES = 'ironnutra-images';
 const PRECACHE = [
  "./",
  "app.css?v=45337e0393",
- "v3.css?v=3283a2b1dc",
+ "v3.css?v=5ab2fd1676",
  "donnees.js?v=6ed9b3f7c1",
  "app.js?v=d54a3f8022",
  "v2-nutrition.js?v=9b351106d3",
@@ -29,6 +29,8 @@ const PRECACHE = [
  "v3a-donnees.js?v=061d0d9d54",
  "v3b-sport.js?v=5d90184850",
  "v3c-nutrition.js?v=4f0100a0f5",
+ "v3d-minuterie.js?v=15d558f1bf",
+ "v3e-presentation.js?v=4029ce5a54",
  "boot.js?v=62fec80e0a",
  "html5-qrcode.min.js?v=e3c006ca0e"
 ];
@@ -75,7 +77,7 @@ self.addEventListener('fetch', e => {
     }));
     return;
   }
-  if(/\.(jpe?g|png|webp|svg)$/i.test(url.pathname)){
+  if(/\.(jpe?g|png|webp|svg|woff2)$/i.test(url.pathname)){
     e.respondWith(caches.open(IMAGES).then(c => c.match(req).then(m => m || fetch(req).then(r => { if(r && r.ok) c.put(req, r.clone()); return r; }))));
     return;
   }
