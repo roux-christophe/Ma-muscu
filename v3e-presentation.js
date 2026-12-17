@@ -9,7 +9,7 @@
 
 ONBOARDING_SLIDES.length = 0;
 ONBOARDING_SLIDES.push(
-  {img:'ob-hero.png', cls:'v3hero', tag:'', title:'Ton carnet muscu et nutrition',
+  {img:'ob-hero.jpg', cls:'v3hero', tag:'', title:'Ton carnet muscu et nutrition',
     text:'Séances, charges, repas : tout au même endroit. Sans compte, sans pub.', accent:'#FF4757'},
   {img:'ob-seance.jpg', cls:'ecran', tag:'Sport', title:'Des charges calculées pour toi',
     text:'Les programmes de ton coach en % de tes maxs, avec les disques à mettre. Test de max guidé et minuterie de repos.', accent:'#FF4757'},
@@ -92,4 +92,4 @@ app.renderHome = function(){
   }catch(e){}
   return r;
 };
-;(window.IRON_LOADED=window.IRON_LOADED||{})['v3e-presentation.js']='4029ce5a54';
+;(window.IRON_LOADED=window.IRON_LOADED||{})['v3e-presentation.js']='75f7721a08';
