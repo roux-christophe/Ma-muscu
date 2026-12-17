@@ -1,4 +1,4 @@
-/* IronNutra — service worker (mode hors-ligne). Version 20261217213000
+/* IronNutra — service worker (mode hors-ligne). Version 20261218100000
    - Fichiers de l'appli : pre-enregistres a l'installation ; leur adresse contient
      ?v=<empreinte>, donc une adresse = un contenu : on les sert depuis le telephone.
    - Page d'accueil : servie depuis le telephone (ouverture instantanee, meme sans
@@ -6,15 +6,15 @@
      recharge avec ?v=...) passe par le reseau.
    - Images des exercices : gardees apres le premier affichage.
    - Tout le reste (Open Food Facts, verification de version en no-store) : reseau. */
-const VERSION = '20261217213000';
+const VERSION = '20261218100000';
 const CACHE = 'ironnutra-' + VERSION;
 const IMAGES = 'ironnutra-images';
 const PRECACHE = [
  "./",
  "app.css?v=45337e0393",
- "v3.css?v=5ab2fd1676",
+ "v3.css?v=644b35acf4",
  "donnees.js?v=6ed9b3f7c1",
- "app.js?v=d54a3f8022",
+ "app.js?v=9813312827",
  "v2-nutrition.js?v=9b351106d3",
  "v2-sport.js?v=f4b6121e35",
  "v2c-cardio.js?v=25bc69ff93",
@@ -26,13 +26,15 @@ const PRECACHE = [
  "v2j-testmax.js?v=152615c5ce",
  "v2k-pourcent.js?v=36f453cd87",
  "v2l-cycles.js?v=9f2fe594c3",
- "v3a-donnees.js?v=061d0d9d54",
+ "v3a-donnees.js?v=1dfa572a70",
  "v3b-sport.js?v=5d90184850",
  "v3c-nutrition.js?v=4f0100a0f5",
  "v3d-minuterie.js?v=15d558f1bf",
  "v3e-presentation.js?v=4029ce5a54",
+ "v3f-design.js?v=78edfd9234",
  "boot.js?v=62fec80e0a",
- "html5-qrcode.min.js?v=e3c006ca0e"
+ "html5-qrcode.min.js?v=e3c006ca0e",
+ "qrcode-generator.js?v=4c79be1679"
 ];
 
 // Un fichier JS n'est garde que si son contenu correspond a l'empreinte attendue
@@ -43,7 +45,7 @@ async function preEnregistrer(){
     try{
       const r = await fetch(u, {cache: 'reload'}); if(!r.ok) return;
       const v = new URL(u, self.registration.scope).searchParams.get('v');
-      if(v && /\.js$/.test(new URL(u, self.registration.scope).pathname) && !/html5-qrcode/.test(u)){
+      if(v && /\.js$/.test(new URL(u, self.registration.scope).pathname) && !/html5-qrcode|qrcode-generator/.test(u)){
         const t = await r.clone().text(); if(t.indexOf("'" + v + "'") < 0) return;
       }
       await c.put(u, r);

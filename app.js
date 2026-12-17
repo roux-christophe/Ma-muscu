@@ -5231,7 +5231,9 @@ const app = {
 
     ctx.fillStyle = '#FF4757';
     ctx.font = 'bold 30px -apple-system, sans-serif';
-    ctx.fillText('💪 IronNutra', pad, 70);
+    // Logo de l'appli (icone d'ecran d'accueil) a la place de l'emoji : rendu identique sur tous les telephones
+    if(window._v3Logo && window._v3Logo.complete && window._v3Logo.naturalWidth){ ctx.save(); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(pad, 36, 46, 46, 11) : ctx.rect(pad, 36, 46, 46); ctx.clip(); ctx.drawImage(window._v3Logo, pad, 36, 46, 46); ctx.restore(); ctx.fillText('IronNutra', pad+60, 70); }
+    else ctx.fillText('IronNutra', pad, 70);
 
     ctx.fillStyle = '#F5F6F8';
     ctx.font = 'bold 34px -apple-system, sans-serif';
@@ -5275,7 +5277,7 @@ const app = {
 
     ctx.fillStyle = '#5B6472';
     ctx.font = '16px -apple-system, sans-serif';
-    ctx.fillText('Généré avec IronNutra', pad, H-30);
+    ctx.fillText('IronNutra · roux-christophe.github.io/Ma-muscu', pad, H-30);
 
     canvas.toBlob(blob=>{
       if(!blob){ toast("Impossible de générer l'image"); return; }
@@ -9289,4 +9291,4 @@ Object.assign(app,{
     el.textContent = W>0 ? ('Soit '+Math.round(t.cal/W*100)+' kcal pour 100 g de plat · P '+(Math.round(t.prot/W*1000)/10)+' · G '+(Math.round(t.gluc/W*1000)/10)+' · L '+(Math.round(t.lip/W*1000)/10)+' g') : '';
   }
 });
-;(window.IRON_LOADED=window.IRON_LOADED||{})['app.js']='d54a3f8022';
+;(window.IRON_LOADED=window.IRON_LOADED||{})['app.js']='9813312827';

@@ -125,7 +125,7 @@ Object.assign(app, {
     if(n<5) return;
     const j = this.v3JoursSansSauvegarde();
     if(j!=null && j<7) return;
-    const txt = j==null ? 'Aucune sauvegarde enregistrée' : `Dernière sauvegarde il y a ${j} jours`;
+    const txt = j==null ? 'Aucune sauvegarde' : `Sauvegarde : il y a ${j} j`;
     hero.insertAdjacentHTML('beforebegin', `<div class="v3-sauv" id="v3-sauv"><span>💾 ${txt}</span><button type="button" onclick="app.downloadBackup()">Sauvegarder</button></div>`);
   },
   renderV3Stockage(){
@@ -177,4 +177,4 @@ document.addEventListener('DOMContentLoaded', ()=> setTimeout(async ()=>{
   if(ko.length) toast('⚠ Fichier pas à jour sur GitHub : '+ko.join(', '));
   try{ app.renderV3Rappel(); }catch(e){}
 }, 300));
-;(window.IRON_LOADED=window.IRON_LOADED||{})['v3a-donnees.js']='061d0d9d54';
+;(window.IRON_LOADED=window.IRON_LOADED||{})['v3a-donnees.js']='1dfa572a70';

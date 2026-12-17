@@ -110,3 +110,55 @@
 .v3-ob-n{font-size:12.5px;color:var(--text-faint);margin-top:12px;text-align:center;}
 .brand-badge .brand-icon img{width:100%;height:100%;border-radius:10px;display:block;}
 .brand-badge .brand-icon:has(img){background:none;}
+/* ----- V3f design ----- */
+.v3ico{display:inline-flex;vertical-align:-0.16em;}
+.v3i{width:1.05em;height:1.05em;flex:none;}
+.v3-cache{display:none!important;}
+.v3-cible{margin:10px 0 4px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb, var(--accent) 12%, var(--card-2));border:1px solid color-mix(in srgb, var(--accent) 30%, transparent);}
+.v3-c-big{font-family:'IronChiffres',-apple-system,system-ui,sans-serif;font-weight:800;font-size:38px;line-height:1;color:var(--text);font-variant-numeric:tabular-nums;}
+.v3-c-big small{font-size:.65em;color:var(--text-dim);margin:0 2px;}
+.v3-c-sub{font-size:13.5px;font-weight:700;color:var(--accent);margin-top:6px;}
+.v3-c-cote{font-size:13.5px;color:var(--text-dim);margin-top:3px;}
+.v3-c-cote b{color:var(--text);}
+.v3-c-cote span{color:var(--text-faint);}
+.exo-block .em.v3-last{font-size:13px!important;color:var(--text-faint)!important;margin-top:6px!important;}
+.exo-ic.has-img{position:relative;}
+.v3-zoom{position:absolute;right:3px;bottom:3px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;}
+/* fiche plein ecran */
+#exo-image-overlay .exo-image-box{width:100%;max-width:none;height:100%;max-height:none;border-radius:0;margin:0;background:#000;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box;}
+#exo-image-overlay .exo-image-box > div:first-child{color:#fff;}
+#exo-image-overlay #exo-image-full{flex:1;min-height:0;object-fit:contain;border-radius:8px!important;touch-action:pinch-zoom;}
+#exo-image-overlay{padding:0!important;}
+/* chiffres */
+.quickstats .qs .v,.stat-tile .v,.wm-d .v,.weight-module .wm-value,.cal-card .cc-main,.nutri-hero .nh-num,.ex-sum .big,.v2-big,.v2f-big,.cr-time,.fmt-timer-box .fmt-time,.pl-row b{font-family:'IronChiffres',-apple-system,system-ui,sans-serif;font-weight:800;letter-spacing:0;}
+.quickstats .qs .v{font-size:20px;}
+.stat-tile .v{font-size:26px;}
+/* typographie : 13 px minimum, titres de section en minuscules */
+.small-note,.set-sub,.pl-aide{font-size:13px;}
+.section-title{text-transform:none;letter-spacing:0;font-size:16px;color:var(--text);margin:24px 0 10px;}
+.quickstats .qs .l{font-size:11px;text-transform:none;letter-spacing:0;}
+/* accueil plus compact */
+.v3-sauv{padding:6px 6px 6px 12px;margin:0 0 8px;font-size:13px;border-radius:12px;}
+.v3-sauv span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.v3-sauv button{min-height:32px;padding:6px 10px;font-size:13px;}
+/* etats vides */
+p.empty.v3-vide{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 12px;}
+p.empty.v3-vide img{opacity:.9;margin-bottom:4px;}
+p.empty.v3-vide b{color:var(--text);font-size:15px;}
+p.empty.v3-vide span{font-size:13.5px;max-width:280px;}
+/* validation d'une serie */
+.series-row.v3-pop{animation:v3pop .6s ease;}
+.series-row.v3-pop .s-check{animation:v3check .6s ease;}
+@keyframes v3pop{0%{transform:scale(1)}30%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes v3check{0%{transform:scale(.6)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){ .series-row.v3-pop,.series-row.v3-pop .s-check{animation:none;} }
+/* installer */
+.v3-qr{width:220px;height:220px;margin:12px auto 6px;background:#fff;border-radius:16px;padding:10px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:#333;font-size:13px;text-align:center;}
+.v3-qr svg{width:100%;height:100%;}
+.v3-url{text-align:center;font-size:13.5px;color:var(--text-dim);font-weight:700;}
+.v3-etapes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;font-size:13.5px;}
+.v3-etapes > div{background:var(--card-2);border-radius:14px;padding:10px 12px;}
+.v3-etapes ol{margin:6px 0 0;padding-left:18px;line-height:1.45;color:var(--text-dim);}
+.v3-k{display:inline-block;padding:0 5px;border-radius:5px;background:var(--card);border:1px solid var(--card-border);}
+.v2g-start{white-space:nowrap;}
+.exo-block > .em.target.v3-sug{display:block!important;margin:10px 0 4px!important;padding:10px 12px;border-radius:14px;font-size:14px;}

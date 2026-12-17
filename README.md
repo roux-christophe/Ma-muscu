@@ -17,10 +17,12 @@ Application web (PWA) de suivi musculation et nutrition. Données 100 % locales 
 | `v3c-nutrition.js` | Garde-fou du déficit, protéines par repas, scanner, montre, export IA |
 | `v3d-minuterie.js` | Minuterie de repos (plein écran, décompte, sons, dépassement) |
 | `v3e-presentation.js` | Présentation de première ouverture et réglage express |
+| `v3f-design.js` | Écran de séance, pictogrammes, états vides, page « Installer IronNutra » |
 | `boot.js` | Démarrage |
 | `html5-qrcode.min.js` | Lecteur de code-barres (Apache-2.0), chargé à la demande |
+| `qrcode-generator.js` | Création du QR code de la page Installer (licence MIT), chargé à la demande |
 | `barlow-condensed-800.woff2` | Police des grands chiffres (SIL Open Font License, voir `barlow-condensed-LICENSE.txt`) |
-| `ob-*.png`, `ob-*.jpg` | Images de la présentation |
+| `ob-*.png`, `ob-*.jpg`, `etat-vide.png` | Images de la présentation et des écrans vides |
 | `*.jpg` | Images des exercices |
 
 Chaque fichier `.js` se termine par son empreinte : l'appli signale dans Réglages > Mes données
