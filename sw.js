@@ -1,4 +1,4 @@
-/* IronNutra — service worker (mode hors-ligne). Version 20261218110000
+/* IronNutra — service worker (mode hors-ligne). Version 20261218160000
    - Fichiers de l'appli : pre-enregistres a l'installation ; leur adresse contient
      ?v=<empreinte>, donc une adresse = un contenu : on les sert depuis le telephone.
    - Page d'accueil : servie depuis le telephone (ouverture instantanee, meme sans
@@ -6,13 +6,13 @@
      recharge avec ?v=...) passe par le reseau.
    - Images des exercices : gardees apres le premier affichage.
    - Tout le reste (Open Food Facts, verification de version en no-store) : reseau. */
-const VERSION = '20261218110000';
+const VERSION = '20261218160000';
 const CACHE = 'ironnutra-' + VERSION;
 const IMAGES = 'ironnutra-images';
 const PRECACHE = [
  "./",
  "app.css?v=45337e0393",
- "v3.css?v=644b35acf4",
+ "v3.css?v=3892ed2b68",
  "donnees.js?v=6ed9b3f7c1",
  "app.js?v=9813312827",
  "v2-nutrition.js?v=9b351106d3",
@@ -32,6 +32,7 @@ const PRECACHE = [
  "v3d-minuterie.js?v=15d558f1bf",
  "v3e-presentation.js?v=75f7721a08",
  "v3f-design.js?v=78edfd9234",
+ "v3g-perf.js?v=5006acad99",
  "boot.js?v=62fec80e0a",
  "html5-qrcode.min.js?v=e3c006ca0e",
  "qrcode-generator.js?v=4c79be1679"
