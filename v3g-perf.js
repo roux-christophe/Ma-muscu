@@ -124,25 +124,32 @@ function v3gFrise(id){
   const k0 = Math.max(0, debuts.length-2);           // les 2 derniers cycles
   const tests = (app.db.seances||[]).filter(l=>l.testMax).map(l=>mondayOfISO(l.date));
   const segs = [];
+  const saute = (l)=> typeof v3hSemaineFaite==='function' && l>=V3H_DEPUIS && l<lundi && !v3hSemaineFaite(id, l);
   for(let k=k0;k<debuts.length;k++){
-    const s = debuts[k], fin = addDaysISO(s, 7*n), next = debuts[k+1];
-    segs.push({lab:`Cycle ${k+1}`, sem: Array.from({length:n}, (_,i)=>({lundi:addDaysISO(s, 7*i), w:i+1}))});
-    const stop = next || (lundi>=fin ? addDaysISO(lundi, 7) : fin);
-    const trans = []; for(let d=fin; d<stop; d=addDaysISO(d,7)) trans.push({lundi:d, w:null});
+    const s = debuts[k], next = debuts[k+1], sem = [];
+    let d = s, w = 0;
+    // semaines du plan, en intercalant les semaines passees sans seance (non comptees)
+    while(w<n && (!next || d<next)){
+      if(saute(d)) sem.push({lundi:d, w:null, pause:true}); else sem.push({lundi:d, w:++w});
+      d = addDaysISO(d, 7);
+    }
+    segs.push({lab:`Cycle ${k+1}`, sem});
+    const stop = next || (lundi>=d ? addDaysISO(lundi, 7) : d);
+    const trans = []; for(; d<stop; d=addDaysISO(d,7)) trans.push({lundi:d, w:null});
     if(trans.length) segs.push({lab: trans.length>1 ? 'Entre-deux' : '', sem:trans});
   }
   const cell = x=>{
     const cls = [], w = x.w, def = w ? prog.semaines[w-1] : null;
-    if(!w) cls.push('hors'); else if(def && def.allegee) cls.push('all');
+    if(x.pause) cls.push('pause'); else if(!w) cls.push('hors'); else if(def && def.allegee) cls.push('all');
     if(tests.includes(x.lundi)) cls.push('test');
     if(x.lundi===lundi) cls.push('now');
     if(x.lundi>lundi) cls.push('fut');
-    return `<i class="${cls.join(' ')}" title="${w ? 'Semaine '+w : 'Hors cycle'} · ${escapeHtml(v3gDateCourte(x.lundi))}">${w||''}</i>`;
+    return `<i class="${cls.join(' ')}" title="${w ? 'Semaine '+w : (x.pause ? 'Sans séance, non comptée' : 'Hors cycle')} · ${escapeHtml(v3gDateCourte(x.lundi))}">${w||(x.pause?'–':'')}</i>`;
   };
-  const ici = segs.flatMap(s=>s.sem).some(x=>x.lundi===lundi);
+  const all = segs.flatMap(s=>s.sem), ici = all.some(x=>x.lundi===lundi), pz = all.some(x=>x.pause);
   return `<div class="v3g-frise">
     <div class="v3g-seg">${segs.map(s=>`<div style="flex:${s.sem.length}"><span>${escapeHtml(s.lab)}</span><div class="v3g-wk">${s.sem.map(cell).join('')}</div></div>`).join('')}</div>
-    <div class="v2-legend v3g-leg"><span><i class="c-n"></i>normale</span><span><i class="c-all"></i>allégée</span><span><i class="c-test"></i>test de max</span>${ici?'<span><i class="c-now"></i>cette semaine</span>':''}</div>
+    <div class="v2-legend v3g-leg"><span><i class="c-n"></i>normale</span><span><i class="c-all"></i>allégée</span><span><i class="c-test"></i>test de max</span>${pz?'<span><i class="c-pause"></i>sans séance</span>':''}${ici?'<span><i class="c-now"></i>cette semaine</span>':''}</div>
   </div>`;
 }
 
@@ -262,4 +269,4 @@ function v3gBandeau(){
   document.documentElement.classList.add('v3g-exemple');
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', ()=>setTimeout(v3gBandeau, 0)); else setTimeout(v3gBandeau, 0);
-;(window.IRON_LOADED=window.IRON_LOADED||{})['v3g-perf.js']='5006acad99';
+;(window.IRON_LOADED=window.IRON_LOADED||{})['v3g-perf.js']='3166ee277b';

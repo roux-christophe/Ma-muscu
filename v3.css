@@ -209,3 +209,6 @@ p.empty.v3-vide span{font-size:13.5px;max-width:280px;}
 #v3g-band button{border:0;border-radius:10px;padding:6px 10px;background:#1A1205;color:#fff;font:inherit;font-weight:700;font-size:13px;}
 html.v3g-exemple body{padding-top:calc(env(safe-area-inset-top) + 40px);}
 html.v3g-exemple .topbar{top:calc(env(safe-area-inset-top) + 40px);}
+.v3g-wk i.pause{background:repeating-linear-gradient(135deg,var(--card-2) 0 4px,color-mix(in srgb,var(--text-faint) 30%,var(--card-2)) 4px 6px);color:var(--text-faint);}
+.v3g-leg i.c-pause{background:repeating-linear-gradient(135deg,var(--card-2) 0 3px,var(--text-faint) 3px 4px);}
+.v3h-pause{margin-top:8px;padding:9px 11px;border-radius:12px;background:var(--card-2);font-size:13.5px;line-height:1.4;color:var(--text-dim);}
