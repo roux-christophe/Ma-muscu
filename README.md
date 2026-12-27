@@ -22,6 +22,7 @@ Application web (PWA) de suivi musculation et nutrition. Données 100 % locales 
 | `v3h-pause.js` | Semaines sans séance du programme non comptées (plans à semaines) |
 | `v3i-annee.js` | Écran « Mon année » (bilan annuel graphique) |
 | `v3j-verre.js` | Thème « Verre » (Réglages › Thème) |
+| `v3k-acier.js` | Statue signature (accueil, fin de séance) + thème « Acier » |
 | `boot.js` | Démarrage |
 | `html5-qrcode.min.js` | Lecteur de code-barres (Apache-2.0), chargé à la demande |
 | `qrcode-generator.js` | Création du QR code de la page Installer (licence MIT), chargé à la demande |

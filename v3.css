@@ -343,3 +343,34 @@ html.th-verre :is(.card,.surface,.exo-block,.hero,.quickstats .qs,.stat-tile,.ti
 html.th-verre :is(.quickstats .qs.accent,.stat-tile.accent){background:rgba(255,107,122,.20) !important;border-color:rgba(255,107,122,.45) !important;}
 html.th-verre .exo-block.exo-current{border-color:rgba(255,107,122,.65) !important;}
 html.th-verre :is(.set-group,.meal-card,.v2h-card,.ing-card,.recette-card,.cr-card){background:rgba(16,10,38,var(--va)) !important;border-color:rgba(255,255,255,.16) !important;}
+
+/* ===== V3k : theme Acier (rouge braise) ===== */
+html.th-acier[data-theme]{
+  --bg:#0D0E10; --bg-elevated:#15171A; --card:#16181B; --card-2:#1F2226; --input-bg:#1F2226;
+  --card-border:rgba(255,255,255,.07); --border-strong:rgba(255,255,255,.14);
+  --text:#F3F2EF; --text-dim:#A4A8AE; --text-faint:#6C7076;
+  --accent:#E0262F; --accent-2:#E0262F; --accent-contrast:#fff;
+  --grad:linear-gradient(135deg,#FF4A3D 0%,#E0262F 55%,#A3141B 100%);
+  --grad-vivid:linear-gradient(135deg,#FF4A3D 0%,#E0262F 55%,#A3141B 100%);
+  --grad-border:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.02));
+  --grad-border-hero:linear-gradient(160deg,rgba(224,38,47,.5),rgba(255,255,255,.04) 60%);
+  --chip-bg:rgba(224,38,47,.16); --chip-text:#FFB3B3;
+}
+html.th-acier body{background:#0D0E10 !important;background-image:radial-gradient(90% 40% at 50% 115%,rgba(224,38,47,.20),transparent 70%) !important;background-attachment:fixed;}
+html.th-acier .card,html.th-acier .surface,html.th-acier .hero,html.th-acier .stat-tile,html.th-acier .quickstats .qs,html.th-acier .tile,html.th-acier .exo-block,html.th-acier .cal-card{background-image:linear-gradient(var(--card),var(--card)),var(--grad-border) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 24px -14px rgba(0,0,0,.8) !important;}
+html.th-acier .hero{background-image:linear-gradient(160deg,#1C1A19,#141517 60%),var(--grad-border-hero) !important;}
+html.th-acier .btn-primary,html.th-acier .cta,html.th-acier .v2g-start,html.th-acier #home-hero .cta{background:var(--grad) !important;color:#fff !important;box-shadow:0 8px 22px -10px rgba(224,38,47,.8) !important;}
+html.th-acier .eyebrow{color:#FF6B6B !important;letter-spacing:.08em;}
+
+/* Statue signature (tous themes) */
+#home-hero.v3k-hero{position:relative;overflow:hidden;}
+#home-hero.v3k-hero .hero-ico{display:none !important;}
+#home-hero.v3k-hero .hero-top>div:first-child{max-width:calc(100% - 92px);}
+#home-hero.v3k-hero .chips,#home-hero.v3k-hero .hero-meta{max-width:calc(100% - 96px);}
+.v3k-statue{position:absolute;right:-8px;top:12px;width:108px;pointer-events:none;filter:drop-shadow(0 0 16px rgba(224,38,47,.22));}
+.v3k-statue svg{width:100%;height:auto;display:block;}
+.v3k-tag{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--chip-text,#FFB3B3);background:color-mix(in srgb,var(--accent) 16%,transparent);border-radius:8px;padding:4px 8px;}
+.v3k-bravo{display:flex;justify-content:center;gap:4px;margin:6px 0 4px;}
+.v3k-bravo svg{width:44%;height:auto;max-height:220px;filter:drop-shadow(0 0 20px rgba(224,38,47,.3));}
+html.th-acier #v2h-bravo .v2h-card{background:linear-gradient(170deg,#1D1B1A,#121315) !important;border:1px solid rgba(224,38,47,.35) !important;}
