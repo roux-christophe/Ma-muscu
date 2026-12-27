@@ -337,3 +337,9 @@ html[data-verre="1"]{--va:.50;--vb:24px;}
 html[data-verre="3"]{--va:.20;--vb:30px;}
 html.th-verre .card,html.th-verre .surface,html.th-verre .exo-block,html.th-verre .hero,html.th-verre .quickstats .qs,html.th-verre .stat-tile,html.th-verre .tile,html.th-verre .cal-card,html.th-verre .meal-card,html.th-verre .set-group,.v3y-card,.v3y-tile{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 30px -16px rgba(5,2,25,.55);}
 html.th-verre .card,html.th-verre .surface,html.th-verre .hero,html.th-verre .meal-card,html.th-verre .set-group,.v3y-card,.v3y-tile{text-shadow:0 1px 2px rgba(0,0,0,.25);}
+/* Verre : meme rendu que les bilans partout. Les cartes a bord degrade (padding-box + border-box)
+   laissaient voir le degrade blanc du bord a travers le fond translucide : gros paves blancs sur iPhone. */
+html.th-verre :is(.card,.surface,.exo-block,.hero,.quickstats .qs,.stat-tile,.tile,.week-strip,.activity-card,.cal-card){background:rgba(16,10,38,var(--va)) !important;border:1px solid rgba(255,255,255,.16) !important;}
+html.th-verre :is(.quickstats .qs.accent,.stat-tile.accent){background:rgba(255,107,122,.20) !important;border-color:rgba(255,107,122,.45) !important;}
+html.th-verre .exo-block.exo-current{border-color:rgba(255,107,122,.65) !important;}
+html.th-verre :is(.set-group,.meal-card,.v2h-card,.ing-card,.recette-card,.cr-card){background:rgba(16,10,38,var(--va)) !important;border-color:rgba(255,255,255,.16) !important;}
