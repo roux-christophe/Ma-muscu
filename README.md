@@ -20,6 +20,8 @@ Application web (PWA) de suivi musculation et nutrition. Données 100 % locales 
 | `v3f-design.js` | Écran de séance, pictogrammes, états vides, page « Installer IronNutra » |
 | `v3g-perf.js` | Mon total (points GL IPF), frise des cycles, forme et charges, mode exemple |
 | `v3h-pause.js` | Semaines sans séance du programme non comptées (plans à semaines) |
+| `v3i-annee.js` | Écran « Mon année » (bilan annuel graphique) |
+| `v3j-verre.js` | Thème « Verre » (Réglages › Thème) |
 | `boot.js` | Démarrage |
 | `html5-qrcode.min.js` | Lecteur de code-barres (Apache-2.0), chargé à la demande |
 | `qrcode-generator.js` | Création du QR code de la page Installer (licence MIT), chargé à la demande |
