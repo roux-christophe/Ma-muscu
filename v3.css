@@ -286,18 +286,18 @@ html.v3y-lock,html.v3y-lock body{overflow:hidden;}
 .v3y-mo span.fut{background:none;color:#48484A;} .v3y-mo span.auj{box-shadow:0 0 0 2px #fff inset;}
 
 /* ===== V3j : theme Verre (Reglages) ===== */
-/* DEMO : theme « verre colore » (non integre) */
+/* Verre fonce teinte : sur iPhone le verre blanc etait trop clair (signale le 27/12) */
 html.th-verre[data-theme]{
   --bg:#1A1433; --bg-elevated:rgba(255,255,255,.10);
-  --card:rgba(255,255,255,.10); --card-2:rgba(255,255,255,.15); --input-bg:rgba(255,255,255,.14);
-  --card-border:rgba(255,255,255,.24); --border-strong:rgba(255,255,255,.34);
-  --nav-bg:rgba(36,26,70,.42);
+  --card:rgba(16,10,38,var(--va,.34)); --card-2:rgba(255,255,255,.10); --input-bg:rgba(0,0,0,.24);
+  --card-border:rgba(255,255,255,.16); --border-strong:rgba(255,255,255,.28);
+  --nav-bg:rgba(16,10,38,.62);
   --text:#FFFFFF; --text-dim:rgba(255,255,255,.80); --text-faint:rgba(255,255,255,.58);
-  --grad-border:linear-gradient(140deg,rgba(255,255,255,.42),rgba(255,255,255,.08));
-  --grad-border-hero:linear-gradient(140deg,rgba(255,255,255,.55),rgba(255,255,255,.10));
-  --grad-border-strong:linear-gradient(140deg,rgba(255,255,255,.6),rgba(255,255,255,.14));
+  --grad-border:linear-gradient(140deg,rgba(255,255,255,.30),rgba(255,255,255,.04));
+  --grad-border-hero:linear-gradient(140deg,rgba(255,255,255,.38),rgba(255,255,255,.06));
+  --grad-border-strong:linear-gradient(140deg,rgba(255,255,255,.45),rgba(255,255,255,.08));
   --shadow:0 12px 30px -12px rgba(8,4,40,.45); --shadow-sm:none;
-  --chip-bg:rgba(255,255,255,.16);
+  --chip-bg:rgba(255,255,255,.12); --chip-text:#fff;
 }
 html.th-verre{background:#120E26 !important;}
 html.th-verre body{background:transparent !important;background-image:none !important;}
@@ -306,25 +306,34 @@ html.th-verre body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-
   radial-gradient(65% 45% at 15% 90%,rgba(31,168,255,.5) 0,transparent 70%),radial-gradient(40% 30% at 90% 96%,rgba(255,159,67,.4) 0,transparent 70%),#120E26;}
 html.th-verre .card,html.th-verre .surface,html.th-verre .exo-block,html.th-verre .hero,html.th-verre .quickstats .qs,html.th-verre .stat-tile,html.th-verre .tile,html.th-verre .activity-card,html.th-verre .cal-card,html.th-verre .week-strip,html.th-verre .meal-card,html.th-verre .set-group,html.th-verre .v2-act,html.th-verre .v2h-card,html.th-verre .ing-card,html.th-verre .recette-card,html.th-verre .pill,html.th-verre .btn-secondary,html.th-verre .segmented,
 html.th-verre .v3y-card,html.th-verre .v3y-tile,html.th-verre #v3y-cta,html.th-verre .v3y-seg,html.th-verre .v3y-navp button,html.th-verre .v3y-x,html.th-verre .topbar .back,html.th-verre .icon-btn{
-  -webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);}
-html.th-verre .topbar{background:rgba(36,26,70,.30) !important;}
+  -webkit-backdrop-filter:blur(var(--vb,26px)) saturate(1.15);backdrop-filter:blur(var(--vb,26px)) saturate(1.15);}
+html.th-verre .topbar{background:rgba(16,10,38,.55) !important;}
 /* lisibilite : petits titres en blanc, accents eclaircis */
-html.th-verre[data-theme]{--accent:#FF6B7A;--accent-nutrition:#A99BFF;}
+html.th-verre[data-theme]{--accent:#FF6B7A;--accent-nutrition:#C9BFFF;--accent-nutrition-2:#8EE6F5;}
 html.th-verre .eyebrow,html.th-verre .hero .eyebrow,html.th-verre .section-title{color:#fff !important;opacity:.9;}
-html.th-verre .exo-block{background:rgba(255,255,255,.10) !important;}
+html.th-verre .exo-block{background:rgba(16,10,38,var(--va,.34)) !important;}
+html.th-verre #nutri-hydratation .pill,html.th-verre .meal-card .pill{background:rgba(255,255,255,.12) !important;color:#fff !important;border-color:rgba(255,255,255,.22) !important;}
+html.th-verre #nutri-hydratation .pill svg,html.th-verre .meal-card .pill svg{color:#fff !important;}
 
 /* ===== Bilans en verre colore (tous themes) ===== */
 /* bilans */
 #v3y-ov{background:#1A1433 !important;}
 #v3y-ov::before{content:'';position:absolute;inset:0;background:radial-gradient(55% 38% at 12% 8%,#FF5E6C 0,transparent 70%),radial-gradient(55% 42% at 100% 32%,#7B5CFF 0,transparent 72%),radial-gradient(65% 45% at 20% 88%,#1FA8FF 0,transparent 70%),#1A1433;}
 .v3y{background:transparent !important;}
-.v3y-card,.v3y-tile{background:rgba(255,255,255,.13) !important;border:1px solid rgba(255,255,255,.26);border-radius:24px !important;box-shadow:0 12px 30px -14px rgba(10,5,40,.5);}
+.v3y-card,.v3y-tile{background:rgba(16,10,38,var(--va,.34)) !important;border:1px solid rgba(255,255,255,.16);border-radius:24px !important;box-shadow:0 12px 30px -14px rgba(10,5,40,.5);}
 .v3y-tile span{color:#fff !important;opacity:.85;}
 .v3y-seg{background:rgba(255,255,255,.14) !important;border:1px solid rgba(255,255,255,.22);} .v3y-seg button.on{background:rgba(255,255,255,.9) !important;color:#1A1433 !important;}
 .v3y-navp button,.v3y-x{background:rgba(255,255,255,.16) !important;border:1px solid rgba(255,255,255,.25) !important;}
 .v3y-list li{border-top-color:rgba(255,255,255,.14) !important;} .v3y-bars div,.v3y-wkb{background:rgba(255,255,255,.14) !important;}
 .v3y-mo span:not([style*="background"]){background:rgba(255,255,255,.12);} .v3y-mo span.fut{background:none !important;color:rgba(255,255,255,.3) !important;}
 .v3y-head>small,.v3y-ch small,.v3y-kpi span,.v3y-list small,.v3y-cmp,.v3y-ax{color:rgba(255,255,255,.72) !important;fill:rgba(255,255,255,.72) !important;}
-#v3y-cta{background:rgba(255,255,255,.13) !important;border:1px solid rgba(255,255,255,.26) !important;}
-.v3y-card,.v3y-tile,.v3y-seg,.v3y-navp button,.v3y-x{-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);}
+#v3y-cta{background:rgba(16,10,38,var(--va,.34)) !important;border:1px solid rgba(255,255,255,.16) !important;}
+.v3y-card,.v3y-tile,.v3y-seg,.v3y-navp button,.v3y-x{-webkit-backdrop-filter:blur(var(--vb,26px)) saturate(1.15);backdrop-filter:blur(var(--vb,26px)) saturate(1.15);}
 #v3y-ov .v3y{color:#fff;}
+
+/* Transparence reglable (Reglages > Theme Verre) : 1 = moins, 2 = moyenne, 3 = plus */
+html{--va:.34;--vb:26px;}
+html[data-verre="1"]{--va:.50;--vb:24px;}
+html[data-verre="3"]{--va:.20;--vb:30px;}
+html.th-verre .card,html.th-verre .surface,html.th-verre .exo-block,html.th-verre .hero,html.th-verre .quickstats .qs,html.th-verre .stat-tile,html.th-verre .tile,html.th-verre .cal-card,html.th-verre .meal-card,html.th-verre .set-group,.v3y-card,.v3y-tile{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 30px -16px rgba(5,2,25,.55);}
+html.th-verre .card,html.th-verre .surface,html.th-verre .hero,html.th-verre .meal-card,html.th-verre .set-group,.v3y-card,.v3y-tile{text-shadow:0 1px 2px rgba(0,0,0,.25);}
