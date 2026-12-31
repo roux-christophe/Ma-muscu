@@ -90,8 +90,9 @@ const EXERCICE_IMAGES = {
   'Tractions assistées (machine)': '100_Tractions_assistees_machine.jpg',
   'Pec-deck (butterfly)': '101_Pec_deck_butterfly.jpg',
   'Développé couché décliné': '102_Developpe_couche_decline.jpg',
-  // Lot 2 (zip Grok du 31/12) : 97 + 104-122. 103 reserve a 'Curl poulie basse prise large' (image a refaire).
+  // Lot 2 (zip Grok du 31/12) : 97 + 104-122. 103 = curl poulie basse prise large (refaite le 31/12).
   'Face pull à la poulie': '97_Face_pull_poulie.jpg',
+  'Curl poulie basse prise large': '103_Curl_poulie_basse_prise_large.jpg',
   'Écarté incliné haltères': '104_Ecarte_incline_halteres.jpg',
   'Shrugs haltères': '105_Shrugs_halteres.jpg',
   'Shrugs barre': '106_Shrugs_barre.jpg',
@@ -9312,4 +9313,4 @@ Object.assign(app,{
     el.textContent = W>0 ? ('Soit '+Math.round(t.cal/W*100)+' kcal pour 100 g de plat · P '+(Math.round(t.prot/W*1000)/10)+' · G '+(Math.round(t.gluc/W*1000)/10)+' · L '+(Math.round(t.lip/W*1000)/10)+' g') : '';
   }
 });
-;(window.IRON_LOADED=window.IRON_LOADED||{})['app.js']='515a4057e0';
+;(window.IRON_LOADED=window.IRON_LOADED||{})['app.js']='de509e3844';
