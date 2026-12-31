@@ -90,6 +90,27 @@ const EXERCICE_IMAGES = {
   'Tractions assistées (machine)': '100_Tractions_assistees_machine.jpg',
   'Pec-deck (butterfly)': '101_Pec_deck_butterfly.jpg',
   'Développé couché décliné': '102_Developpe_couche_decline.jpg',
+  // Lot 2 (zip Grok du 31/12) : 97 + 104-122. 103 reserve a 'Curl poulie basse prise large' (image a refaire).
+  'Face pull à la poulie': '97_Face_pull_poulie.jpg',
+  'Écarté incliné haltères': '104_Ecarte_incline_halteres.jpg',
+  'Shrugs haltères': '105_Shrugs_halteres.jpg',
+  'Shrugs barre': '106_Shrugs_barre.jpg',
+  'Curl poignet barre': '107_Curl_poignet_barre.jpg',
+  'Curl poignet inversé': '108_Curl_poignet_inverse.jpg',
+  'Good morning': '109_Good_morning.jpg',
+  'Step-up haltères': '110_Step_up_halteres.jpg',
+  'Mollets à la presse à cuisses': '111_Mollets_presse_a_cuisses.jpg',
+  'Mollet unilatéral haltère': '112_Mollet_unilateral_haltere.jpg',
+  'Relevé de jambes suspendu': '113_Releve_de_jambes_suspendu.jpg',
+  'Rotation russe (russian twist)': '114_Rotation_russe.jpg',
+  'Roulette abdominale (ab wheel)': '115_Roulette_abdominale.jpg',
+  'Rameur (ergomètre)': '116_Rameur_ergometre.jpg',
+  'Assault bike': '117_Assault_bike.jpg',
+  'Battle ropes': '118_Battle_ropes.jpg',
+  'Box jump': '119_Box_jump.jpg',
+  'Wall ball': '120_Wall_ball.jpg',
+  'Thrusters': '121_Thrusters.jpg',
+  'Suspension à la barre fixe': '122_Suspension_barre_fixe.jpg',
   'Abduction de hanche (élastique ou machine)': '01-abduction-de-hanche.jpg',
   'Abduction de hanche debout (élastique)': '01-abduction-de-hanche.jpg',
   'Biceps curl pupitre': '43-biceps-curl-pupitre.jpg',
@@ -9291,4 +9312,4 @@ Object.assign(app,{
     el.textContent = W>0 ? ('Soit '+Math.round(t.cal/W*100)+' kcal pour 100 g de plat · P '+(Math.round(t.prot/W*1000)/10)+' · G '+(Math.round(t.gluc/W*1000)/10)+' · L '+(Math.round(t.lip/W*1000)/10)+' g') : '';
   }
 });
-;(window.IRON_LOADED=window.IRON_LOADED||{})['app.js']='9813312827';
+;(window.IRON_LOADED=window.IRON_LOADED||{})['app.js']='515a4057e0';
